@@ -10,7 +10,7 @@ export const signupPage = (page) => {
     const submit = async (walker) => {
         await page
             .getByRole('textbox', { name: 'Nome completo' })
-            .fill(walker.name)
+            .fill(walker.nome)
 
         await page
             .getByRole('textbox', { name: 'E-mail' })
@@ -30,7 +30,7 @@ export const signupPage = (page) => {
 
         await page
             .getByPlaceholder('Número', { exact: true })
-            .fill(walker.number)
+            .fill(walker.numero)
 
         await page
             .getByRole('textbox', { name: 'Complemento' })
@@ -41,7 +41,7 @@ export const signupPage = (page) => {
             .filter({ hasText: 'Cuidar' })
             .click()
 
-        await page.setInputFiles('[type=file]', `support/fixtures/${walker.document}`)
+        await page.setInputFiles('[type=file]', `support/fixtures/${walker.documento}`)
 
         await page
             .getByRole('button', { name: 'Cadastrar' })

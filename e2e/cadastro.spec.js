@@ -16,8 +16,8 @@ test('test', async ({ page }) => {
 
     const signup = signupPage(page)
 
-    signup.open()
-    signup.submit(walker)
+    await signup.open()
+    await signup.submit(walker)
 
     const message = page.locator('#swal2-html-container')
 
