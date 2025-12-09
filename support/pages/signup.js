@@ -2,7 +2,9 @@
 
 export const signupPage = (page) => {
 
-
+    const alertError = () => {
+        return page.locator('.alert-error')
+    }
     const open = async () => {
         await page.goto('https://walkdog.vercel.app/signup')
     }
@@ -50,6 +52,7 @@ export const signupPage = (page) => {
 
     return {
         open,
-        submit
+        submit,
+        alertError
     }
 }
