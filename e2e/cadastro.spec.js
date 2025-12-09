@@ -1,46 +1,23 @@
 import { test, expect } from '@playwright/test'
 
+import { signupPage } from '../support/pages/signup'
+
+const walker = {
+    nome: 'João Sanchez',
+    email: 'jsanchez@walkdog.com',
+    cpf: '06192275084',
+    cep: '13050-250',
+    numero: '100',
+    info: 'Casa',
+    documento: 'IDoc.png'
+}
+
 test('test', async ({ page }) => {
-    await page.goto('https://walkdog.vercel.app/signup')
 
-    await page
-        .getByRole('textbox', { name: 'Nome completo' })
-        .fill('João Pessoa')
+    const signup = signupPage(page)
 
-    await page
-        .getByRole('textbox', { name: 'E-mail' })
-        .fill('jpessoa@walkdog.com')
-
-    await page
-        .getByRole('textbox', { name: 'CPF somente números' })
-        .fill('45678912307')
-
-    await page
-        .getByRole('textbox', { name: 'CEP' })
-        .fill('91210180')
-
-    await page
-        .getByRole('button', { name: 'Buscar CEP' })
-        .click()
-
-    await page
-        .getByPlaceholder('Número', { exact: true })
-        .fill('100')
-
-    await page
-        .getByRole('textbox', { name: 'Complemento' })
-        .fill('415')
-
-    await page
-        .getByRole('listitem')
-        .filter({ hasText: 'Cuidar' })
-        .click()
-
-    await page.setInputFiles('[type=file]', 'support/fixtures/IDoc.png')
-
-    await page
-        .getByRole('button', { name: 'Cadastrar' })
-        .click()
+    signup.open()
+    signup.submit(walker)
 
     const message = page.locator('#swal2-html-container')
 
