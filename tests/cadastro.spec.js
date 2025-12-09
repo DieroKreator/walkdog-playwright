@@ -36,6 +36,8 @@ test('test', async ({ page }) => {
         .filter({ hasText: 'Cuidar' })
         .click()
 
+    await page.setInputFiles('[type=file]', 'IDoc.png')
+
     await page
         .getByRole('button', { name: 'Cadastrar' })
         .click()
@@ -43,5 +45,5 @@ test('test', async ({ page }) => {
     const message = page.locator('#swal2-html-container')
 
     await expect(message)
-        .toContainText('Recebemos seu cadastro e em breve retornaremos o contato.')
+        .toContainText('Recebemos o seu cadastro e em breve retornaremos o contato.')
 })
