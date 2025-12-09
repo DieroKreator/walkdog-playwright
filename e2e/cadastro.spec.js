@@ -36,7 +36,7 @@ test('test', async ({ page }) => {
         .filter({ hasText: 'Cuidar' })
         .click()
 
-    await page.setInputFiles('[type=file]', 'IDoc.png')
+    await page.setInputFiles('[type=file]', 'support/fixtures/IDoc.png')
 
     await page
         .getByRole('button', { name: 'Cadastrar' })
